@@ -51,6 +51,39 @@ def solicitar_opcao(pergunta, opcoes):
             print("Digite apenas números.")
 
 
+def coletar_dados_cliente():
+    nome = solicitar_texto("\nDigite seu nome: ")
+
+    dinheiro = solicitar_inteiro(
+        "Quanto pretende investir? R$ "
+    )
+
+    mobilidade = solicitar_opcao(
+        "Você precisa transportar o equipamento?",
+        [
+            ("mobile", "Sim, preciso de mobilidade"),
+            ("fixo", "Não, pode ficar em local fixo")
+        ]
+    )
+
+    uso = solicitar_opcao(
+        "Qual será o principal uso?",
+        [
+            ("estudos", "Estudos"),
+            ("trabalho", "Trabalho"),
+            ("jogos", "Jogos"),
+            ("hibrido", "Jogos e trabalho")
+        ]
+    )
+
+    return {
+        "nome": nome,
+        "dinheiro": dinheiro,
+        "mobilidade": mobilidade,
+        "uso": uso
+    }
+
+
 def executar_sistema():
     apresentar_sistema()
 
