@@ -15,7 +15,7 @@ produtos = {
     },
     "macbook": {
         "categoria": "Notebook", "nome": "MacBook Air M3", "preco": 8500, 
-        "foco": "Alta Performance e Mobilidade", "gpu": "nao_mas_potente", "portabilidade": "alta"
+        "foco": "Alta Performance e Mobilidade", "gpu": "nao", "portabilidade": "alta"
     },
 
     # DESKTOPS 
@@ -25,21 +25,21 @@ produtos = {
     },
     "pc_trabalho": {
         "categoria": "Desktop", "nome": "PC Workstation", "preco": 4000, 
-        "foco": "Edição e Produtividade", "gpu": "sim_basica", "portabilidade": "nula"
+        "foco": "Edição e Produtividade", "gpu": "nao", "portabilidade": "nula"
     },
     "pc_gamer": {
         "categoria": "Desktop", "nome": "PC Gamer RTX 4070", "preco": 8000, 
-        "foco": "Alta Performance", "gpu": "sim_avancada", "portabilidade": "nula"
+        "foco": "Alta Performance", "gpu": "sim", "portabilidade": "nula"
     },
 
     # CONSOLES 
     "xbox_s": {
         "categoria": "Console", "nome": "Xbox Series S", "preco": 2500, 
-        "foco": "Jogos com Custo-Benefício", "gpu": "sim_dedicada", "portabilidade": "baixa"
+        "foco": "Jogos com Custo-Benefício", "gpu": "sim", "portabilidade": "baixa"
     },
     "xbox_x": {
         "categoria": "Console", "nome": "Xbox Series X", "preco": 4500, 
-        "foco": "Jogos em 4K", "gpu": "sim_avancada", "portabilidade": "baixa"
+        "foco": "Jogos em 4K", "gpu": "sim", "portabilidade": "baixa"
     }
 }
 
@@ -92,8 +92,8 @@ regras = [
     # Casos de Notebook Gamer 
     {"id": "R20", "SE": {"perfil": "notebook_gamer", "orcamento": "baixo"}, "ENTAO": {"resultado": "nenhum", "motivo": "Orçamento incompatível para notebook com placa de vídeo."}},
     {"id": "R21", "SE": {"perfil": "notebook_gamer", "orcamento": "medio"}, "ENTAO": {"resultado": "note_gamer"}},
-    {"id": "R22", "SE": {"perfil": "notebook_gamer", "orcamento": "alto"},  "ENTAO": {"resultado": "macbook"}},
-
+    {"id": "R22", "SE": {"perfil": "notebook_gamer", "orcamento": "alto"},  "ENTAO": {"resultado": "note_gamer"}},
+    
     # Casos de PC Básico / Trabalho
     {"id": "R23", "SE": {"perfil": "pc_basico", "orcamento": "baixo"}, "ENTAO": {"resultado": "pc_basico"}},
     {"id": "R24", "SE": {"perfil": "pc_basico", "orcamento": "medio"}, "ENTAO": {"resultado": "pc_trabalho"}},
@@ -101,14 +101,14 @@ regras = [
 
     {"id": "R26", "SE": {"perfil": "pc_trabalho", "orcamento": "baixo"}, "ENTAO": {"resultado": "pc_basico"}},
     {"id": "R27", "SE": {"perfil": "pc_trabalho", "orcamento": "medio"}, "ENTAO": {"resultado": "pc_trabalho"}},
-    {"id": "R28", "SE": {"perfil": "pc_trabalho", "orcamento": "alto"},  "ENTAO": {"resultado": "pc_gamer"}},
+    {"id": "R28", "SE": {"perfil": "pc_trabalho", "orcamento": "alto"},  "ENTAO": {"resultado": "pc_trabalho"}},
 
     # Casos de PC Gamer / Console
     {"id": "R29", "SE": {"perfil": "pc_gamer", "orcamento": "baixo"}, "ENTAO": {"resultado": "nenhum", "motivo": "Orçamento insuficiente para montar um PC voltado para alta produtividade gráfica."}},
-    {"id": "R30", "SE": {"perfil": "pc_gamer", "orcamento": "medio"}, "ENTAO": {"resultado": "pc_trabalho"}},
+    {"id": "R30", "SE": {"perfil": "pc_gamer", "orcamento": "medio"}, "ENTAO": {"resultado": "nenhum", "motivo": "Orçamento insuficiente para um PC Gamer. Considere um Console."}},
     {"id": "R31", "SE": {"perfil": "pc_gamer", "orcamento": "alto"},  "ENTAO": {"resultado": "pc_gamer"}},
 
     {"id": "R32", "SE": {"perfil": "console", "orcamento": "baixo"}, "ENTAO": {"resultado": "xbox_s"}},
     {"id": "R33", "SE": {"perfil": "console", "orcamento": "medio"}, "ENTAO": {"resultado": "xbox_x"}},
-    {"id": "R34", "SE": {"perfil": "console", "orcamento": "alto"},  "ENTAO": {"resultado": "pc_gamer"}} 
+    {"id": "R34", "SE": {"perfil": "console", "orcamento": "alto"},  "ENTAO": {"resultado": "pc_gamer", "motivo": "Com seu orçamento alto, um PC Gamer oferece a mesma diversão do console, mas com mais versatilidade."}}
 ]
