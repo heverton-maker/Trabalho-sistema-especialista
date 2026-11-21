@@ -11,8 +11,10 @@ except ImportError:
 def apresentar_sistema():
     print("\n" + "=" * 50)
     print("          SETUPIDEAL - RECOMENDADOR")
+    print("  Varejo de Eletrônicos | Sistema Especialista")
     print("=" * 50)
-    print("Descubra qual eletrônico combina com suas necessidades.")
+    print("Apoio à decisão de compra: descubra qual equipamento")
+    print("melhor atende ao seu perfil e orçamento.")
     print("=" * 50)
 
 
@@ -108,6 +110,7 @@ def exibir_perfil(dados_cliente):
 def exibir_recomendacao(dados_cliente, resultado_motor):
     identificador = resultado_motor.get("resultado")
     regras_ativadas = resultado_motor.get("regras_ativadas", [])
+    motivo = resultado_motor.get("motivo")
 
     print("\n" + "=" * 50)
     print("              RESULTADO")
@@ -116,10 +119,15 @@ def exibir_recomendacao(dados_cliente, resultado_motor):
     if identificador == "nenhum" or identificador not in produtos:
         print("Não foi possível encontrar uma recomendação adequada.")
 
-        motivo = resultado_motor.get("motivo")
-
         if motivo:
             print(f"Motivo: {motivo}")
+
+        print("\nRegras ativadas:")
+        if regras_ativadas:
+            for regra in regras_ativadas:
+                print(f"- {regra}")
+        else:
+            print("Nenhuma regra informada pelo motor.")
 
     else:
         produto = produtos[identificador]
@@ -131,6 +139,9 @@ def exibir_recomendacao(dados_cliente, resultado_motor):
         print(f"Foco: {produto['foco']}")
         print(f"Placa de vídeo: {produto['gpu']}")
         print(f"Portabilidade: {produto['portabilidade']}")
+
+        if motivo:
+            print(f"Observação: {motivo}")
 
         print("\nRegras ativadas:")
 
