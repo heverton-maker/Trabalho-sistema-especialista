@@ -1,30 +1,33 @@
+def explicar_recomendacao(dados_cliente, resultado_motor, produto=None):
+    identificador = resultado_motor.get("resultado")
+    regras_ativadas = resultado_motor.get("regras_ativadas", [])
+    motivo = resultado_motor.get("motivo")
 
-def explicar_recomendacao(produto, regras_ativadas, produtos):
-    if produto == "nenhum":
-        return "Nenhum produto recomendado devido às limitações de orçamento."
-
-    item = produtos[produto]
-
-    explicacao = (
-        f"Recomendamos o {item['nome']} "
-        f"porque as regras ativadas foram: "
-        f"{', '.join(regras_ativadas)}. "
-        f"O produto atende ao perfil identificado "
-        f"e possui preço de R$ {item['preco']}."
+    fatos_texto = (
+        f"Orçamento: R$ {dados_cliente['dinheiro']:.2f} | "
+        f"Mobilidade: {dados_cliente['mobilidade']} | "
+        f"Uso: {dados_cliente['uso']}"
     )
 
+    regras_texto = " -> ".join(regras_ativadas) if regras_ativadas else "Nenhuma regra registrada"
+
+    if identificador == "nenhum" or produto is None:
+        justificativa = motivo if motivo else "Restrições de orçamento ou perfil incompatível."
+        return (
+            f"Fatos analisados: {fatos_texto}\n"
+            f"Caminho de inferência: {regras_texto}\n"
+            f"Conclusão: Nenhum produto recomendado. {justificativa}"
+        )
+
+    explicacao = (
+        f"Fatos analisados: {fatos_texto}\n"
+        f"Caminho de inferência: {regras_texto}\n"
+        f"Conclusão: Recomendamos o {produto['nome']} ({produto['categoria']}) "
+        f"pois atende ao foco '{produto['foco']}' dentro da sua faixa de investimento "
+        f"(R$ {produto['preco']:.2f})."
+    )
+
+    if motivo:
+        explicacao += f"\nJustificativa adicional: {motivo}"
+
     return explicacao
-
-regras_ativadas = [
-    "Orçamento baixo",
-    "Uso para estudos",
-    "Preferência por mobilidade"
-]
-
-resultado = explicar_recomendacao(
-    "note_basico",
-    regras_ativadas,
-    produtos
-)
-
-print(resultado)
