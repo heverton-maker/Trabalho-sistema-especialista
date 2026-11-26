@@ -1,0 +1,133 @@
+{
+  "nome": "SetupIdeal - Recomendador de Eletrônicos",
+  "versao": "1.0",
+  "entradas": {
+    "dinheiro": "numero",
+    "mobilidade": ["mobile", "fixo"],
+    "uso": ["estudos", "trabalho", "jogos", "hibrido"]
+  },
+  "produtos": {
+    "note_basico": {
+      "categoria": "Notebook",
+      "nome": "Acer Aspire",
+      "preco": 2200,
+      "foco": "Estudos e Pacote Office",
+      "gpu": "nao",
+      "portabilidade": "alta"
+    },
+    "note_medio": {
+      "categoria": "Notebook",
+      "nome": "Dell Inspiron",
+      "preco": 4500,
+      "foco": "Trabalho e Programação",
+      "gpu": "nao",
+      "portabilidade": "alta"
+    },
+    "note_gamer": {
+      "categoria": "Notebook",
+      "nome": "Dell G15",
+      "preco": 5500,
+      "foco": "Jogos e Uso Híbrido",
+      "gpu": "sim",
+      "portabilidade": "media"
+    },
+    "macbook": {
+      "categoria": "Notebook",
+      "nome": "MacBook Air M3",
+      "preco": 8500,
+      "foco": "Alta Performance e Mobilidade",
+      "gpu": "nao",
+      "portabilidade": "alta"
+    },
+    "pc_basico": {
+      "categoria": "Desktop",
+      "nome": "PC Positivo Master",
+      "preco": 1800,
+      "foco": "Estudos (Fixo)",
+      "gpu": "nao",
+      "portabilidade": "nula"
+    },
+    "pc_trabalho": {
+      "categoria": "Desktop",
+      "nome": "PC Workstation",
+      "preco": 4000,
+      "foco": "Edição e Produtividade",
+      "gpu": "nao",
+      "portabilidade": "nula"
+    },
+    "pc_gamer": {
+      "categoria": "Desktop",
+      "nome": "PC Gamer RTX 4070",
+      "preco": 8000,
+      "foco": "Alta Performance",
+      "gpu": "sim",
+      "portabilidade": "nula"
+    },
+    "xbox_s": {
+      "categoria": "Console",
+      "nome": "Xbox Series S",
+      "preco": 2500,
+      "foco": "Jogos com Custo-Benefício",
+      "gpu": "sim",
+      "portabilidade": "baixa"
+    },
+    "xbox_x": {
+      "categoria": "Console",
+      "nome": "Xbox Series X",
+      "preco": 4500,
+      "foco": "Jogos em 4K",
+      "gpu": "sim",
+      "portabilidade": "baixa"
+    }
+  },
+  "regras": [
+    {"id": "R_ORC1", "descricao": "Orçamento baixo (R$ 1.800,00 a R$ 3.000,99)", "se": [["dinheiro", ">=", 1800.00], ["dinheiro", "<=", 3000.99]], "entao": {"orcamento": "baixo"}},
+    {"id": "R_ORC2", "descricao": "Orçamento médio (R$ 3.001,00 a R$ 6.000,99)", "se": [["dinheiro", ">=", 3001.00], ["dinheiro", "<=", 6000.99]], "entao": {"orcamento": "medio"}},
+    {"id": "R_ORC3", "descricao": "Orçamento alto (a partir de R$ 6.001,00)", "se": [["dinheiro", ">=", 6001.00], ["dinheiro", "<=", 99999.99]], "entao": {"orcamento": "alto"}},
+
+    {"id": "R1", "descricao": "Mobilidade exige formato notebook", "se": [["mobilidade", "==", "mobile"]], "entao": {"formato": "notebook"}},
+    {"id": "R2", "descricao": "Uso fixo permite desktop ou console", "se": [["mobilidade", "==", "fixo"]], "entao": {"formato": "desktop_ou_console"}},
+
+    {"id": "R3", "descricao": "Jogos exigem GPU e foco em diversão", "se": [["uso", "==", "jogos"]], "entao": {"precisa_gpu": "sim", "foco": "diversao"}},
+    {"id": "R4", "descricao": "Uso híbrido exige GPU e foco em produtividade", "se": [["uso", "==", "hibrido"]], "entao": {"precisa_gpu": "sim", "foco": "produtividade"}},
+    {"id": "R5", "descricao": "Trabalho dispensa GPU dedicada e foca em produtividade", "se": [["uso", "==", "trabalho"]], "entao": {"precisa_gpu": "nao", "foco": "produtividade"}},
+    {"id": "R6", "descricao": "Estudos dispensam GPU dedicada e têm foco básico", "se": [["uso", "==", "estudos"]], "entao": {"precisa_gpu": "nao", "foco": "basico"}},
+
+    {"id": "R7", "descricao": "Notebook básico para estudos sem GPU", "se": [["formato", "==", "notebook"], ["precisa_gpu", "==", "nao"], ["foco", "==", "basico"]], "entao": {"perfil": "notebook_basico"}},
+    {"id": "R8", "descricao": "Notebook de trabalho sem GPU", "se": [["formato", "==", "notebook"], ["precisa_gpu", "==", "nao"], ["foco", "==", "produtividade"]], "entao": {"perfil": "notebook_trabalho"}},
+    {"id": "R9", "descricao": "Notebook gamer com GPU", "se": [["formato", "==", "notebook"], ["precisa_gpu", "==", "sim"]], "entao": {"perfil": "notebook_gamer"}},
+
+    {"id": "R10", "descricao": "Desktop básico para estudos sem GPU", "se": [["formato", "==", "desktop_ou_console"], ["precisa_gpu", "==", "nao"], ["foco", "==", "basico"]], "entao": {"perfil": "pc_basico"}},
+    {"id": "R11", "descricao": "Desktop de trabalho sem GPU", "se": [["formato", "==", "desktop_ou_console"], ["precisa_gpu", "==", "nao"], ["foco", "==", "produtividade"]], "entao": {"perfil": "pc_trabalho"}},
+    {"id": "R12", "descricao": "PC gamer para produtividade gráfica", "se": [["formato", "==", "desktop_ou_console"], ["precisa_gpu", "==", "sim"], ["foco", "==", "produtividade"]], "entao": {"perfil": "pc_gamer"}},
+    {"id": "R13", "descricao": "Console para jogos em local fixo", "se": [["formato", "==", "desktop_ou_console"], ["precisa_gpu", "==", "sim"], ["foco", "==", "diversao"]], "entao": {"perfil": "console"}},
+
+    {"id": "R14", "descricao": "Notebook básico com orçamento baixo", "se": [["perfil", "==", "notebook_basico"], ["orcamento", "==", "baixo"]], "entao": {"resultado": "note_basico"}},
+    {"id": "R15", "descricao": "Notebook intermediário com orçamento médio", "se": [["perfil", "==", "notebook_basico"], ["orcamento", "==", "medio"]], "entao": {"resultado": "note_medio"}},
+    {"id": "R16", "descricao": "MacBook para notebook básico com orçamento alto", "se": [["perfil", "==", "notebook_basico"], ["orcamento", "==", "alto"]], "entao": {"resultado": "macbook"}},
+
+    {"id": "R17", "descricao": "Notebook básico com orçamento baixo para trabalho", "se": [["perfil", "==", "notebook_trabalho"], ["orcamento", "==", "baixo"]], "entao": {"resultado": "note_basico"}},
+    {"id": "R18", "descricao": "Notebook intermediário com orçamento médio para trabalho", "se": [["perfil", "==", "notebook_trabalho"], ["orcamento", "==", "medio"]], "entao": {"resultado": "note_medio"}},
+    {"id": "R19", "descricao": "MacBook para trabalho com orçamento alto", "se": [["perfil", "==", "notebook_trabalho"], ["orcamento", "==", "alto"]], "entao": {"resultado": "macbook"}},
+
+    {"id": "R20", "descricao": "Orçamento baixo incompatível com notebook gamer", "se": [["perfil", "==", "notebook_gamer"], ["orcamento", "==", "baixo"]], "entao": {"resultado": "nenhum", "motivo": "Orçamento incompatível para notebook com placa de vídeo."}},
+    {"id": "R21", "descricao": "Notebook gamer com orçamento médio", "se": [["perfil", "==", "notebook_gamer"], ["orcamento", "==", "medio"]], "entao": {"resultado": "note_gamer"}},
+    {"id": "R22", "descricao": "Notebook gamer com orçamento alto", "se": [["perfil", "==", "notebook_gamer"], ["orcamento", "==", "alto"]], "entao": {"resultado": "note_gamer"}},
+
+    {"id": "R23", "descricao": "PC básico com orçamento baixo", "se": [["perfil", "==", "pc_basico"], ["orcamento", "==", "baixo"]], "entao": {"resultado": "pc_basico"}},
+    {"id": "R24", "descricao": "PC de trabalho com orçamento médio", "se": [["perfil", "==", "pc_basico"], ["orcamento", "==", "medio"]], "entao": {"resultado": "pc_trabalho"}},
+    {"id": "R25", "descricao": "PC de trabalho com orçamento alto", "se": [["perfil", "==", "pc_basico"], ["orcamento", "==", "alto"]], "entao": {"resultado": "pc_trabalho"}},
+
+    {"id": "R26", "descricao": "PC básico com orçamento baixo para trabalho", "se": [["perfil", "==", "pc_trabalho"], ["orcamento", "==", "baixo"]], "entao": {"resultado": "pc_basico"}},
+    {"id": "R27", "descricao": "PC de trabalho com orçamento médio", "se": [["perfil", "==", "pc_trabalho"], ["orcamento", "==", "medio"]], "entao": {"resultado": "pc_trabalho"}},
+    {"id": "R28", "descricao": "PC de trabalho com orçamento alto", "se": [["perfil", "==", "pc_trabalho"], ["orcamento", "==", "alto"]], "entao": {"resultado": "pc_trabalho"}},
+
+    {"id": "R29", "descricao": "Orçamento baixo insuficiente para PC gamer", "se": [["perfil", "==", "pc_gamer"], ["orcamento", "==", "baixo"]], "entao": {"resultado": "nenhum", "motivo": "Orçamento insuficiente para montar um PC voltado para alta produtividade gráfica."}},
+    {"id": "R30", "descricao": "Orçamento médio insuficiente para PC gamer", "se": [["perfil", "==", "pc_gamer"], ["orcamento", "==", "medio"]], "entao": {"resultado": "nenhum", "motivo": "Orçamento insuficiente para um PC Gamer. Considere um Console."}},
+    {"id": "R31", "descricao": "PC gamer com orçamento alto", "se": [["perfil", "==", "pc_gamer"], ["orcamento", "==", "alto"]], "entao": {"resultado": "pc_gamer"}},
+
+    {"id": "R32", "descricao": "Xbox Series S com orçamento baixo", "se": [["perfil", "==", "console"], ["orcamento", "==", "baixo"]], "entao": {"resultado": "xbox_s"}},
+    {"id": "R33", "descricao": "Xbox Series X com orçamento médio", "se": [["perfil", "==", "console"], ["orcamento", "==", "medio"]], "entao": {"resultado": "xbox_x"}},
+    {"id": "R34", "descricao": "PC gamer recomendado no lugar do console com orçamento alto", "se": [["perfil", "==", "console"], ["orcamento", "==", "alto"]], "entao": {"resultado": "pc_gamer", "motivo": "Com seu orçamento alto, um PC Gamer oferece a mesma diversão do console, mas com mais versatilidade."}}
+  ]
+}
