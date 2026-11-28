@@ -28,10 +28,13 @@ def solicitar_texto(pergunta):
         print("Entrada inválida. Digite uma resposta.")
 
 
-def solicitar_inteiro(pergunta):
+def solicitar_valor(pergunta):
     while True:
+        entrada = input(pergunta).strip()
+        if "," in entrada:
+            entrada = entrada.replace(".", "").replace(",", ".")
         try:
-            valor = int(input(pergunta))
+            valor = float(entrada)
 
             if valor > 0:
                 return valor
@@ -39,7 +42,7 @@ def solicitar_inteiro(pergunta):
             print("Digite um valor maior que zero.")
 
         except ValueError:
-            print("Entrada inválida. Digite apenas números inteiros.")
+            print("Entrada inválida. Digite um número válido (ex: 2500 ou 2500,50).")
 
 
 def solicitar_opcao(pergunta, opcoes):
@@ -64,7 +67,7 @@ def solicitar_opcao(pergunta, opcoes):
 def coletar_dados_cliente():
     nome = solicitar_texto("\nDigite seu nome: ")
 
-    dinheiro = solicitar_inteiro(
+    dinheiro = solicitar_valor(
         "Quanto pretende investir no eletrônico? R$ "
     )
 
@@ -111,6 +114,7 @@ def exibir_recomendacao(dados_cliente, resultado_motor):
     identificador = resultado_motor.get("resultado")
     regras_ativadas = resultado_motor.get("regras_ativadas", [])
     motivo = resultado_motor.get("motivo")
+    produto = None
 
     print("\n" + "=" * 50)
     print("              RESULTADO")
@@ -121,13 +125,6 @@ def exibir_recomendacao(dados_cliente, resultado_motor):
 
         if motivo:
             print(f"Motivo: {motivo}")
-
-        print("\nRegras ativadas:")
-        if regras_ativadas:
-            for regra in regras_ativadas:
-                print(f"- {regra}")
-        else:
-            print("Nenhuma regra informada pelo motor.")
 
     else:
         produto = produtos[identificador]
@@ -143,24 +140,23 @@ def exibir_recomendacao(dados_cliente, resultado_motor):
         if motivo:
             print(f"Observação: {motivo}")
 
-        print("\nRegras ativadas:")
+    if MODULO_EXPLICACAO:
+        explicacao = explicar_recomendacao(
+            dados_cliente,
+            resultado_motor,
+            produto
+        )
 
+        if explicacao:
+            print("\nExplicação da recomendação:")
+            print(explicacao)
+    else:
+        print("\nRegras ativadas:")
         if regras_ativadas:
             for regra in regras_ativadas:
                 print(f"- {regra}")
         else:
             print("Nenhuma regra informada pelo motor.")
-
-        if MODULO_EXPLICACAO:
-            explicacao = explicar_recomendacao(
-                dados_cliente,
-                resultado_motor,
-                produto
-            )
-
-            if explicacao:
-                print("\nExplicação da recomendação:")
-                print(explicacao)
 
     print("=" * 50)
 
