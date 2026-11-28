@@ -22,10 +22,10 @@ def solicitar_texto(pergunta):
     while True:
         resposta = input(pergunta).strip()
 
-        if resposta:
+        if resposta and all(c.isalpha() or c.isspace() for c in resposta):
             return resposta
 
-        print("Entrada inválida. Digite uma resposta.")
+        print("Entrada inválida. Digite um nome válido (apenas letras).")
 
 
 def solicitar_valor(pergunta):
